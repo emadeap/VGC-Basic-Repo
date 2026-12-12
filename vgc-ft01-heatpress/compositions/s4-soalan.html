@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ff5a1f; }
+    #s4-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 560px; }
+    #s4-q { position: absolute; left: 150px; top: 320px; width: 720px; font-family: "Archivo Black", sans-serif; font-size: 98px; line-height: 1.04; color: #15171c; letter-spacing: -0.01em; }
+    #s4-q span { display: inline-block; }
+    #s4-q .hl { color: #ffffff; }
+    #s4-pin { position: absolute; left: 524px; top: 864px; width: 32px; height: 32px; border-radius: 50%; background: #15171c; }
+    #s4-card { position: absolute; left: 330px; top: 880px; width: 420px; height: 600px; transform-origin: 210px 0px; }
+    #s4-strap { position: absolute; left: 150px; top: 0; width: 120px; height: 120px; border: 14px solid #0f5c63; border-bottom: none; border-radius: 60px 60px 0 0; }
+    #s4-clip { position: absolute; left: 180px; top: 104px; width: 60px; height: 40px; background: #9aa3ae; border: 5px solid #15171c; border-radius: 8px; }
+    #s4-badge { position: absolute; left: 0; top: 136px; width: 420px; height: 464px; background: #ffffff; border: 6px solid #15171c; border-radius: 26px; box-shadow: 0 14px 0 rgba(21, 23, 28, 0.2); overflow: hidden; }
+    #s4-badge .top { position: absolute; left: 0; right: 0; top: 0; height: 96px; background: #0f5c63; }
+    #s4-badge .hole { position: absolute; left: 175px; top: 30px; width: 70px; height: 20px; border-radius: 10px; background: #ffffff; }
+    #s4-badge .face { position: absolute; left: 140px; top: 124px; width: 140px; height: 140px; }
+    #s4-badge .role { position: absolute; left: 0; right: 0; top: 284px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 112px; line-height: 1; color: #15171c; }
+    #s4-badge .sub { position: absolute; left: 0; right: 0; top: 400px; text-align: center; font-family: Inter, sans-serif; font-weight: 900; font-size: 34px; color: #ff5a1f; letter-spacing: 0.06em; }
+  </style>
+  <div id="root" data-composition-id="s4-soalan" data-width="1080" data-height="1920">
+    <div id="s4-stage">
+      <h1 id="s4-q"><span>Kenapa</span> <span>AJK</span><br /><span>kena</span> <span>jadi</span><br /><span class="hl">designer?</span></h1>
+      <div id="s4-card">
+        <div id="s4-strap"></div>
+        <div id="s4-badge">
+          <div class="top"><div class="hole"></div></div>
+          <svg class="face" viewBox="0 0 140 140" aria-label="ikon profil"><circle cx="70" cy="70" r="66" fill="#e9ecef" stroke="#15171c" stroke-width="5" /><circle cx="70" cy="56" r="24" fill="#15171c" /><path d="M26 118 Q70 70 114 118" fill="#15171c" /></svg>
+          <div class="role">AJK</div>
+          <div class="sub">FAMILY DAY</div>
+        </div>
+        <div id="s4-clip"></div>
+      </div>
+      <div id="s4-pin"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // words arrive light -> ink, no position change
+      tl.fromTo("#s4-q span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.1, ease: "power2.out" }, 0.12);
+      // pin lands, then the AJK card is hung on it and swings down from the side:
+      // damped pendulum as a closed-form function of time (spring on rotation only)
+      tl.fromTo("#s4-pin", { scale: 0 }, { scale: 1, duration: 0.2, ease: "back.out(2)" }, 0.8);
+      tl.fromTo("#s4-card", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0.95);
+      tl.set("#s4-card", { rotation: -75 }, 0);
+      const swing = { t: 0 };
+      tl.fromTo(swing, { t: 0 }, {
+        t: 2.0, duration: 2.0, ease: "none",
+        onUpdate: () => {
+          const t = swing.t;
+          gsap.set("#s4-card", { rotation: -75 * Math.exp(-2.6 * t) * Math.cos(6.2 * t) });
+        },
+      }, 0.95);
+      // slow push to hold attention 100 -> 105%
+      tl.fromTo("#s4-stage", { scale: 1 }, { scale: 1.05, duration: 3, ease: "power1.inOut" }, 0);
+      window.__timelines["s4-soalan"] = tl;
+    })();
+  </script>
+</template>

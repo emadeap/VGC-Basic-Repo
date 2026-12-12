@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e9ecef; }
+    #s3-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 420px; }
+    #s3-title { position: absolute; left: 150px; top: 320px; width: 768px; font-family: "Archivo Black", sans-serif; font-size: 124px; line-height: 1; color: #15171c; letter-spacing: -0.01em; white-space: nowrap; }
+    #s3-num { display: inline-block; color: #ff5a1f; }
+    .s3-card { position: absolute; left: 400px; top: 850px; width: 280px; height: 350px; background: #ffffff; border: 5px solid #15171c; border-radius: 14px; box-shadow: 0 10px 0 rgba(21, 23, 28, 0.16); transform-origin: 140px 175px; }
+    .s3-card svg { position: absolute; left: 40px; top: 34px; width: 200px; height: 214px; }
+    .s3-card .lbl { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font-family: Inter, sans-serif; font-weight: 700; font-size: 34px; color: #15171c; }
+    #s3-stamp { position: absolute; left: 160px; top: 540px; width: 600px; padding: 18px 0 22px; border: 10px solid #d7263d; border-radius: 18px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 92px; line-height: 1.02; color: #d7263d; background: rgba(233, 236, 239, 0.86); transform-origin: 300px 120px; }
+    #s3-dip { position: absolute; inset: 0; background: #15171c; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s3-draf" data-width="1080" data-height="1920">
+    <div id="s3-stage">
+      <h1 id="s3-title">Draf ke-<span id="s3-num">7</span>.</h1>
+      <div id="s3-cards" data-layout-ignore></div>
+      <div id="s3-stamp">Masih tak<br />siap.</div>
+    </div>
+    <div id="s3-dip"></div>
+  </div>
+  <script>
+    (function () {
+      // 7 draft cards: built once at load from a fixed list (deterministic), each a small shirt sketch
+      const colours = ["#ffffff", "#ffd23f", "#7cc6fe", "#ff8fab", "#9ee493", "#ffffff", "#ffd23f"];
+      const fan = [
+        { x: -300, y: 70, r: -16 }, { x: -200, y: 25, r: -10 }, { x: -100, y: 0, r: -5 }, { x: 0, y: -10, r: 0 },
+        { x: 100, y: 0, r: 5 }, { x: 200, y: 25, r: 10 }, { x: 300, y: 70, r: 16 },
+      ];
+      const host = document.getElementById("s3-cards");
+      const shirt = (fill) => '<svg viewBox="0 0 600 640"><path d="M205 42 L118 64 L18 172 L98 254 L152 214 L152 598 Q152 622 176 622 L424 622 Q448 622 448 598 L448 214 L502 254 L582 172 L482 64 L395 42 Q378 104 300 104 Q222 104 205 42 Z" fill="' + fill + '" stroke="#15171c" stroke-width="16" stroke-linejoin="round"/><circle cx="300" cy="260" r="' + (40 + 0) + '" fill="#ff5a1f" stroke="#15171c" stroke-width="10"/></svg>';
+      colours.forEach((c, i) => {
+        const d = document.createElement("div");
+        d.className = "s3-card";
+        d.id = "s3-card" + (i + 1);
+        d.innerHTML = shirt(c) + '<div class="lbl">Draf ' + (i + 1) + "</div>";
+        host.appendChild(d);
+      });
+
+      const tl = gsap.timeline({ paused: true });
+      // whip landing from the right (matches S2's leftward exit)
+      tl.fromTo("#s3-stage", { x: 1180, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, 0);
+      // counter 1 -> 7, one card dealt per count
+      for (let i = 0; i < 7; i++) {
+        const t = 0.18 + i * 0.16;
+        tl.set("#s3-num", { textContent: String(i + 1) }, t);
+        tl.fromTo("#s3-card" + (i + 1), { x: 0, y: 520, rotation: 0, opacity: 0 }, { x: fan[i].x, y: fan[i].y, rotation: fan[i].r, opacity: 1, duration: 0.38, ease: "expo.out" }, t);
+      }
+      tl.fromTo("#s3-num", { scale: 1.3 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.18 + 6 * 0.16);
+      // stamp slams + shake + direct punch-in 110%
+      tl.fromTo("#s3-stamp", { opacity: 0, scale: 2.4, rotation: -2 }, { opacity: 1, scale: 1, rotation: -9, duration: 0.16, ease: "power4.in" }, 1.5);
+      tl.set("#s3-stage", { scale: 1.1 }, 1.66);
+      tl.fromTo("#s3-stage", { y: 0 }, { keyframes: [{ y: -12, duration: 0.05 }, { y: 10, duration: 0.05 }, { y: -6, duration: 0.05 }, { y: 4, duration: 0.05 }, { y: 0, duration: 0.06 }] }, 1.66);
+      // dip cut: darken ~40% for the last frames
+      tl.fromTo("#s3-dip", { opacity: 0 }, { opacity: 0.42, duration: 0.1, ease: "none" }, 3.35);
+      window.__timelines["s3-draf"] = tl;
+    })();
+  </script>
+</template>

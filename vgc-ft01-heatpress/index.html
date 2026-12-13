@@ -74,33 +74,39 @@
       <div id="s7-sedondon" class="clip" data-composition-id="s7-sedondon" data-composition-src="compositions/s7-sedondon.html"
         data-start="25.4" data-duration="4.6" data-track-index="1" data-track-kind="graphics"
         data-width="1080" data-height="1920"></div>
-      <!-- AUDIO: original procedural music + SFX (scripts/make_audio.py) -->
-      <audio id="a-music" class="clip" src="assets/audio/music-bed.wav" data-start="0" data-duration="30" data-track-index="10" data-volume="0.55"></audio>
-      <audio id="sfx-01-whoosh-b" class="clip" src="assets/audio/whoosh-b.wav" data-start="0.0" data-duration="0.42" data-track-index="11" data-volume="0.45"></audio>
-      <audio id="sfx-02-pop-b" class="clip" src="assets/audio/pop-b.wav" data-start="2.5" data-duration="0.12" data-track-index="11" data-volume="0.7"></audio>
-      <audio id="sfx-03-pop-c" class="clip" src="assets/audio/pop-c.wav" data-start="4.73" data-duration="0.12" data-track-index="11" data-volume="0.6"></audio>
-      <audio id="sfx-04-pop-b" class="clip" src="assets/audio/pop-b.wav" data-start="5.33" data-duration="0.12" data-track-index="11" data-volume="0.6"></audio>
-      <audio id="sfx-05-pop-c" class="clip" src="assets/audio/pop-c.wav" data-start="6.53" data-duration="0.12" data-track-index="11" data-volume="0.6"></audio>
-      <audio id="sfx-06-ticks-colour" class="clip" src="assets/audio/ticks-colour.wav" data-start="6.93" data-duration="0.79" data-track-index="11" data-volume="0.7"></audio>
-      <audio id="sfx-07-pop-a" class="clip" src="assets/audio/pop-a.wav" data-start="8.03" data-duration="0.12" data-track-index="11" data-volume="0.6"></audio>
-      <audio id="sfx-08-ticks-slot" class="clip" src="assets/audio/ticks-slot.wav" data-start="8.48" data-duration="1.73" data-track-index="11" data-volume="0.5"></audio>
-      <audio id="sfx-09-whoosh-a" class="clip" src="assets/audio/whoosh-a.wav" data-start="10.25" data-duration="0.32" data-track-index="11" data-volume="0.8"></audio>
-      <audio id="sfx-10-ticks-counter" class="clip" src="assets/audio/ticks-counter.wav" data-start="10.81" data-duration="1.04" data-track-index="11" data-volume="0.7"></audio>
-      <audio id="sfx-11-impact" class="clip" src="assets/audio/impact.wav" data-start="12.27" data-duration="0.70" data-track-index="11" data-volume="0.9"></audio>
-      <audio id="sfx-12-whoosh-c" class="clip" src="assets/audio/whoosh-c.wav" data-start="15.22" data-duration="0.28" data-track-index="11" data-volume="0.6"></audio>
-      <audio id="sfx-13-pop-b" class="clip" src="assets/audio/pop-b.wav" data-start="15.45" data-duration="0.12" data-track-index="12" data-volume="0.6"></audio>
-      <audio id="sfx-14-whoosh-b" class="clip" src="assets/audio/whoosh-b.wav" data-start="17.2" data-duration="0.42" data-track-index="11" data-volume="0.7"></audio>
-      <audio id="sfx-15-whoosh-c" class="clip" src="assets/audio/whoosh-c.wav" data-start="18.05" data-duration="0.28" data-track-index="11" data-volume="0.5"></audio>
-      <audio id="sfx-16-pop-a" class="clip" src="assets/audio/pop-a.wav" data-start="18.6" data-duration="0.12" data-track-index="11" data-volume="0.6"></audio>
-      <audio id="sfx-17-pop-c" class="clip" src="assets/audio/pop-c.wav" data-start="19.4" data-duration="0.12" data-track-index="11" data-volume="0.6"></audio>
-      <audio id="sfx-18-pop-b" class="clip" src="assets/audio/pop-b.wav" data-start="20.7" data-duration="0.12" data-track-index="11" data-volume="0.7"></audio>
-      <audio id="sfx-19-whoosh-a" class="clip" src="assets/audio/whoosh-a.wav" data-start="21.55" data-duration="0.32" data-track-index="11" data-volume="0.6"></audio>
-      <audio id="sfx-20-thunk" class="clip" src="assets/audio/thunk.wav" data-start="22.83" data-duration="0.45" data-track-index="11" data-volume="0.9"></audio>
-      <audio id="sfx-21-hiss" class="clip" src="assets/audio/hiss.wav" data-start="22.85" data-duration="1.10" data-track-index="12" data-volume="0.6"></audio>
-      <audio id="sfx-22-whoosh-c" class="clip" src="assets/audio/whoosh-c.wav" data-start="23.65" data-duration="0.28" data-track-index="11" data-volume="0.5"></audio>
-      <audio id="sfx-23-whoosh-b" class="clip" src="assets/audio/whoosh-b.wav" data-start="25.4" data-duration="0.42" data-track-index="11" data-volume="0.6"></audio>
-      <audio id="sfx-24-riser" class="clip" src="assets/audio/riser.wav" data-start="26.48" data-duration="1.50" data-track-index="11" data-volume="0.6"></audio>
-      <audio id="sfx-25-impact" class="clip" src="assets/audio/impact.wav" data-start="27.98" data-duration="0.70" data-track-index="12" data-volume="0.9"></audio>
+      <!-- AUDIO v2: soundtrack + SFX daripada folder Drive pengguna (Epidemic Sound) -->
+      <audio id="a-music" class="clip" src="assets/audio/es/ES_Exceeding-Expectations_Experia.mp3" data-start="0" data-media-start="14.86" data-duration="30" data-track-index="10" data-volume="1" data-fade-out="1.2"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.5},{"t":14.1,"v":0.5},{"t":14.5,"v":0.22},{"t":17.05,"v":0.22},{"t":17.2,"v":0.42},{"t":30,"v":0.42}]}]}'></audio>
+      <audio id="sfx-01-medium-whoosh" class="clip" src="assets/audio/es/medium-whoosh.mp3" data-start="0.0" data-media-start="0.35" data-duration="1.0" data-track-index="11" data-volume="0.6"></audio><!-- baju naik -->
+      <audio id="sfx-02-pop2" class="clip" src="assets/audio/es/pop2.mp3" data-start="2.5" data-media-start="0.02" data-duration="0.25" data-track-index="11" data-volume="0.8"></audio><!-- ? dicop -->
+      <audio id="sfx-03-msg" class="clip" src="assets/audio/es/msg.mp3" data-start="4.68" data-media-start="0.2" data-duration="0.9" data-track-index="11" data-volume="0.7"></audio><!-- bubble 1 -->
+      <audio id="sfx-04-boing" class="clip" src="assets/audio/es/boing.mp3" data-start="5.31" data-media-start="0.0" data-duration="1.2" data-track-index="12" data-volume="0.55"></audio><!-- logo membesar -->
+      <audio id="sfx-05-msg" class="clip" src="assets/audio/es/msg.mp3" data-start="6.48" data-media-start="0.2" data-duration="0.9" data-track-index="11" data-volume="0.7"></audio><!-- bubble 2 -->
+      <audio id="sfx-06-bubbly-click" class="clip" src="assets/audio/es/bubbly-click.mp3" data-start="6.93" data-media-start="0.0" data-duration="0.24" data-track-index="12" data-volume="0.9"></audio><!-- warna 1 -->
+      <audio id="sfx-07-bubbly-click" class="clip" src="assets/audio/es/bubbly-click.mp3" data-start="7.28" data-media-start="0.0" data-duration="0.24" data-track-index="12" data-volume="0.9"></audio><!-- warna 2 -->
+      <audio id="sfx-08-bubbly-click" class="clip" src="assets/audio/es/bubbly-click.mp3" data-start="7.63" data-media-start="0.0" data-duration="0.24" data-track-index="12" data-volume="0.9"></audio><!-- warna 3 -->
+      <audio id="sfx-09-msg" class="clip" src="assets/audio/es/msg.mp3" data-start="7.98" data-media-start="0.2" data-duration="0.9" data-track-index="11" data-volume="0.7"></audio><!-- bubble 3 -->
+      <audio id="sfx-10-clock-tick" class="clip" src="assets/audio/es/clock-tick.mp3" data-start="8.42" data-media-start="0.0" data-duration="1.75" data-track-index="12" data-volume="0.8"></audio><!-- fon berpusing -->
+      <audio id="sfx-11-air-whip" class="clip" src="assets/audio/es/air-whip.mp3" data-start="10.45" data-media-start="0.0" data-duration="0.42" data-track-index="11" data-volume="0.8"></audio><!-- whip -->
+      <audio id="sfx-12-page-flip" class="clip" src="assets/audio/es/page-flip.mp3" data-start="10.81" data-media-start="0.17" data-duration="0.45" data-track-index="12" data-volume="0.6"></audio><!-- kad 1 -->
+      <audio id="sfx-13-page-flip" class="clip" src="assets/audio/es/page-flip.mp3" data-start="11.13" data-media-start="0.17" data-duration="0.45" data-track-index="11" data-volume="0.55"></audio><!-- kad 3 -->
+      <audio id="sfx-14-page-flip" class="clip" src="assets/audio/es/page-flip.mp3" data-start="11.45" data-media-start="0.17" data-duration="0.45" data-track-index="12" data-volume="0.6"></audio><!-- kad 5 -->
+      <audio id="sfx-15-page-flip" class="clip" src="assets/audio/es/page-flip.mp3" data-start="11.77" data-media-start="0.17" data-duration="0.45" data-track-index="11" data-volume="0.55"></audio><!-- kad 7 -->
+      <audio id="sfx-16-stamp" class="clip" src="assets/audio/es/stamp.mp3" data-start="12.27" data-media-start="4.17" data-duration="0.5" data-track-index="12" data-volume="1.0"></audio><!-- cop Masih tak siap -->
+      <audio id="sfx-17-rubber-thud" class="clip" src="assets/audio/es/rubber-thud.mp3" data-start="15.0" data-media-start="0.04" data-duration="0.35" data-track-index="11" data-volume="0.7"></audio><!-- pin -->
+      <audio id="sfx-18-air-whip" class="clip" src="assets/audio/es/air-whip.mp3" data-start="15.15" data-media-start="0.85" data-duration="0.4" data-track-index="12" data-volume="0.4"></audio><!-- kad AJK berayun -->
+      <audio id="sfx-19-zoom-whoosh" class="clip" src="assets/audio/es/zoom-whoosh.mp3" data-start="16.6" data-media-start="0.2" data-duration="1.2" data-track-index="11" data-volume="0.7"></audio><!-- iris + drop -->
+      <audio id="sfx-20-air-whip" class="clip" src="assets/audio/es/air-whip.mp3" data-start="18.2" data-media-start="1.25" data-duration="0.35" data-track-index="12" data-volume="0.4"></audio><!-- draf berkumpul -->
+      <audio id="sfx-21-pop2" class="clip" src="assets/audio/es/pop2.mp3" data-start="18.6" data-media-start="0.02" data-duration="0.25" data-track-index="11" data-volume="0.7"></audio><!-- kad bersih -->
+      <audio id="sfx-22-shimmer" class="clip" src="assets/audio/es/shimmer.mp3" data-start="19.1" data-media-start="0.12" data-duration="1.2" data-track-index="12" data-volume="0.7"></audio><!-- Moden. design tercetak -->
+      <audio id="sfx-23-correct" class="clip" src="assets/audio/es/correct.mp3" data-start="20.7" data-media-start="0.0" data-duration="1.5" data-track-index="11" data-volume="0.8"></audio><!-- meterai tick -->
+      <audio id="sfx-24-medium-whoosh" class="clip" src="assets/audio/es/medium-whoosh.mp3" data-start="21.2" data-media-start="0.35" data-duration="0.9" data-track-index="12" data-volume="0.6"></audio><!-- kad zoom ke kamera -->
+      <audio id="sfx-25-wood-thud" class="clip" src="assets/audio/es/wood-thud.mp3" data-start="22.8" data-media-start="0.04" data-duration="0.45" data-track-index="11" data-volume="1.0"></audio><!-- plat tutup -->
+      <audio id="sfx-26-spacey-whoosh" class="clip" src="assets/audio/es/spacey-whoosh.mp3" data-start="23.55" data-media-start="0.2" data-duration="1.0" data-track-index="11" data-volume="0.4"></audio><!-- plat buka -->
+      <audio id="sfx-27-spacey-whoosh" class="clip" src="assets/audio/es/spacey-whoosh.mp3" data-start="25.25" data-media-start="0.5" data-duration="1.6" data-track-index="12" data-volume="0.6"></audio><!-- zoom-out -->
+      <audio id="sfx-28-stinger" class="clip" src="assets/audio/es/stinger.mp3" data-start="27.49" data-media-start="0.0" data-duration="2.4" data-track-index="11" data-volume="0.8"></audio><!-- Satu design. -->
+      <audio id="sfx-29-cheer" class="clip" src="assets/audio/es/cheer.mp3" data-start="27.9" data-media-start="0.0" data-duration="2.1" data-track-index="13" data-volume="0.5"></audio><!-- semua melompat -->
+      <audio id="sfx-30-hiss" class="clip" src="assets/audio/hiss.wav" data-start="22.85" data-duration="1.10" data-track-index="12" data-volume="0.5"></audio><!-- wap: asal (procedural), tiada bunyi wap dalam folder -->
     </div>
     <script>
       window.__timelines = window.__timelines || {};

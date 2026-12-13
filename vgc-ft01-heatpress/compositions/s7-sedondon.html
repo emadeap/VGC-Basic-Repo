@@ -62,15 +62,18 @@
 
       const tl = gsap.timeline({ paused: true });
       // zoom out: from the one printed shirt to everybody wearing it
-      tl.fromTo("#s7-crowd", { scale: 2.9 }, { scale: 1, duration: 1.15, ease: "power2.inOut" }, 0);
-      tl.fromTo("#s7-t1 span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, stagger: 0.09, ease: "power2.out" }, 0.75);
-      tl.to("#s7-t1 span", { opacity: 0, filter: "blur(8px)", duration: 0.12, stagger: 0.02, ease: "power2.in" }, 1.9);
+      tl.fromTo("#s7-crowd", { scale: 2.9 }, { scale: 1, duration: 0.85, ease: "power2.inOut" }, 0);
+      tl.fromTo("#s7-t1 span:nth-of-type(1)", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 0.55);
+      tl.fromTo("#s7-t1 span:nth-of-type(2)", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 0.66);
+      tl.fromTo("#s7-t1 span:nth-of-type(3)", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 0.95);
+      tl.fromTo("#s7-t1 span:nth-of-type(4)", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, 1.3);
+      tl.to("#s7-t1 span", { opacity: 0, filter: "blur(8px)", duration: 0.12, stagger: 0.02, ease: "power2.in" }, 2.15);
       // takeaway lines, one per beat
-      tl.fromTo("#s7-t2 span", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.2, stagger: 0.25, ease: "power4.out" }, 2.05);
+      [2.38, 3.29, 4.52].forEach((t, i) => tl.fromTo("#s7-t2 span:nth-of-type(" + (i + 1) + ")", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.out" }, t));
       // payoff on "Satu design.": direct punch-in + everyone hops once (spring on position)
-      tl.set("#s7-cam", { scale: 1.05 }, 2.55);
+      tl.set("#s7-cam", { scale: 1.05 }, 4.95);
       layout.forEach((L, i) => {
-        tl.fromTo("#s7-f" + i, { y: 0 }, { keyframes: [{ y: -34, duration: 0.16, ease: "power2.out" }, { y: 0, duration: 0.42, ease: "bounce.out" }] }, 2.55 + (i % 5) * 0.03);
+        tl.fromTo("#s7-f" + i, { y: 0 }, { keyframes: [{ y: -34, duration: 0.16, ease: "power2.out" }, { y: 0, duration: 0.42, ease: "bounce.out" }] }, 4.95 + (i % 5) * 0.03);
       });
       window.__timelines["s7-sedondon"] = tl;
     })();

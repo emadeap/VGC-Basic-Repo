@@ -5,10 +5,16 @@ from PIL import Image, ImageDraw, ImageFont
 
 ver = sys.argv[1] if len(sys.argv) > 1 else "v1"
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "qc", f"storyboard-{ver}")
-LABELS = [
+LABELS_V1 = [
     (0.0, "S1 Hook"), (4.2, "S2 Revisi"), (10.6, "S3 Draf ke-7"), (14.2, "S4 Soalan"),
     (17.2, "S5 Serah"), (21.8, "S6 Heat press 3D"), (25.4, "S7 Sedondon"),
 ]
+# v2+: scenes retimed to the user's ElevenLabs voiceover
+LABELS_V2 = [
+    (0.0, "S1 Hook"), (3.9, "S2 Revisi"), (8.45, "S3 Draf ke-7"), (10.8, "S4 Soalan"),
+    (13.15, "S5 Serah"), (18.6, "S6 Heat press 3D"), (22.7, "S7 Sedondon"),
+]
+LABELS = LABELS_V1 if ver == "v1" else LABELS_V2
 def scene(t):
     return [n for s, n in LABELS if t >= s - 1e-6][-1]
 raws = sorted(glob.glob(os.path.join(root, "raw", "frame-*-at-*.png")), key=lambda p: int(re.search(r"frame-(\d+)", p).group(1)))

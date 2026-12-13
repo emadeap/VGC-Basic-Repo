@@ -47,29 +47,29 @@
       // "?" gives way to the company logo
       tl.fromTo("#s2-qmark", { opacity: 1, scale: 1, rotation: -8 }, { opacity: 0, scale: 0.4, rotation: 10, duration: 0.18, ease: "power3.in" }, 0.25);
       tl.fromTo("#s2-logo", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 0.4);
-      tl.fromTo("#s2-word", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.5);
+      tl.fromTo("#s2-word", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.45);
       // bubble 1
-      tl.fromTo("#s2-b1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 0.5);
+      tl.fromTo("#s2-b1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 0.2);
       // logo grows (spring) + direct punch-in on the shirt 100 -> 112%
-      tl.to("#s2-logo", { scale: 1.9, duration: 0.6, ease: "elastic.out(1, 0.55)" }, 1.1);
-      tl.set("#s2-shirtwrap", { scale: 1.12 }, 1.1);
-      tl.set("#s2-shirtwrap", { scale: 1 }, 2.25);
+      tl.to("#s2-logo", { scale: 1.9, duration: 0.6, ease: "elastic.out(1, 0.55)" }, 0.72);
+      tl.set("#s2-shirtwrap", { scale: 1.12 }, 0.72);
+      tl.set("#s2-shirtwrap", { scale: 1 }, 1.75);
       // bubble 2
-      tl.fromTo("#s2-b2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 2.3);
+      tl.fromTo("#s2-b2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 1.78);
       // colour flips three times
-      tl.set("#s2-body", { attr: { fill: "#ffd23f" } }, 2.7);
-      tl.set("#s2-body", { attr: { fill: "#7cc6fe" } }, 3.05);
-      tl.set("#s2-body", { attr: { fill: "#ff8fab" } }, 3.4);
-      [2.7, 3.05, 3.4].forEach((t) => tl.fromTo("#s2-shirt", { scale: 1.035 }, { scale: 1, duration: 0.22, ease: "power3.out" }, t));
+      tl.set("#s2-body", { attr: { fill: "#ffd23f" } }, 2.15);
+      tl.set("#s2-body", { attr: { fill: "#7cc6fe" } }, 2.38);
+      tl.set("#s2-body", { attr: { fill: "#ff8fab" } }, 2.61);
+      [2.15, 2.38, 2.61].forEach((t) => tl.fromTo("#s2-shirt", { scale: 1.035 }, { scale: 1, duration: 0.22, ease: "power3.out" }, t));
       // bubble 3
-      tl.fromTo("#s2-b3", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 3.8);
+      tl.fromTo("#s2-b3", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 2.75);
       // "moden sikit": the chest title rolls through fonts like a slot machine
       const fonts = ['"Playfair Display", serif', '"Space Mono", monospace', '"League Gothic", sans-serif', "Nunito, sans-serif", "Oswald, sans-serif", '"EB Garamond", serif', '"Archivo Black", sans-serif', "Montserrat, sans-serif", '"JetBrains Mono", monospace', '"Playfair Display", serif', "Poppins, sans-serif", '"League Gothic", sans-serif'];
-      fonts.forEach((f, i) => tl.set("#s2-word", { fontFamily: f }, 4.25 + i * 0.15));
+      fonts.forEach((f, i) => tl.set("#s2-word", { fontFamily: f }, 3.55 + i * 0.065));
       // slow push while the indecision builds 100 -> 108%
-      tl.fromTo("#s2-stage", { scale: 1 }, { scale: 1.08, duration: 2.3, ease: "power1.inOut", immediateRender: false }, 3.8);
+      tl.fromTo("#s2-stage", { scale: 1 }, { scale: 1.08, duration: 1.55, ease: "power1.inOut", immediateRender: false }, 2.75);
       // exit: whip left
-      tl.fromTo("#s2-stage", { x: 0, filter: "blur(0px)" }, { x: -1180, filter: "blur(18px)", duration: 0.3, ease: "power3.in", immediateRender: false }, 6.1);
+      tl.fromTo("#s2-stage", { x: 0, filter: "blur(0px)" }, { x: -1180, filter: "blur(18px)", duration: 0.25, ease: "power3.in", immediateRender: false }, 4.3);
       window.__timelines["s2-revisi"] = tl;
     })();
   </script>

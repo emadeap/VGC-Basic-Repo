@@ -19,7 +19,7 @@
   <div id="root" data-composition-id="s4-soalan" data-width="1080" data-height="1920">
     <div id="s4-stage">
       <h1 id="s4-q"><span>Kenapa</span> <span>AJK</span><br /><span>kena</span> <span>jadi</span><br /><span class="hl">designer?</span></h1>
-      <div id="s4-card">
+      <div id="s4-card" data-layout-allow-overlap>
         <div id="s4-strap"></div>
         <div id="s4-badge">
           <div class="top"><div class="hole"></div></div>
@@ -36,11 +36,15 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       // words arrive light -> ink, no position change
-      tl.fromTo("#s4-q span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.1, ease: "power2.out" }, 0.12);
+      tl.fromTo("#s4-q span:nth-of-type(1)", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 0.05);
+      tl.fromTo("#s4-q span:nth-of-type(2)", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 0.5);
+      tl.fromTo("#s4-q span:nth-of-type(3)", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 0.76);
+      tl.fromTo("#s4-q span:nth-of-type(4)", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 1.05);
+      tl.fromTo("#s4-q span:nth-of-type(5)", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power2.out" }, 1.78);
       // pin lands, then the AJK card is hung on it and swings down from the side:
       // damped pendulum as a closed-form function of time (spring on rotation only)
-      tl.fromTo("#s4-pin", { scale: 0 }, { scale: 1, duration: 0.2, ease: "back.out(2)" }, 0.8);
-      tl.fromTo("#s4-card", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0.95);
+      tl.fromTo("#s4-pin", { scale: 0 }, { scale: 1, duration: 0.2, ease: "back.out(2)" }, 0.35);
+      tl.fromTo("#s4-card", { opacity: 0 }, { opacity: 1, duration: 0.06 }, 0.5);
       tl.set("#s4-card", { rotation: -75 }, 0);
       const swing = { t: 0 };
       tl.fromTo(swing, { t: 0 }, {
@@ -49,9 +53,9 @@
           const t = swing.t;
           gsap.set("#s4-card", { rotation: -75 * Math.exp(-2.6 * t) * Math.cos(6.2 * t) });
         },
-      }, 0.95);
+      }, 0.5);
       // slow push to hold attention 100 -> 105%
-      tl.fromTo("#s4-stage", { scale: 1 }, { scale: 1.05, duration: 3, ease: "power1.inOut" }, 0);
+      tl.fromTo("#s4-stage", { scale: 1 }, { scale: 1.05, duration: 2.35, ease: "power1.inOut" }, 0);
       window.__timelines["s4-soalan"] = tl;
     })();
   </script>

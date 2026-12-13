@@ -26,3 +26,11 @@ Status: **menunggu kelulusan frame v1**. Tiada video dirender/di-encode.
 - Audio v2: "Exceeding Expectations – Experia" (media-start 14.86 s → drop tepat pada 17.2 s), direndahkan di S4; 29 SFX Epidemic Sound dari folder Drive + 1 desis wap procedural (tiada bunyi wap dalam folder).
 - Diukur (tidak didengar): −17.0 LUFS bersepadu, puncak −1.0 dBFS, LRA 4.6 LU, tiada senyap > 0.3 s.
 - Belum: pas dengar manusia, semakan dalam app TikTok/Reels/Shorts, lesen Epidemic Sound untuk penggunaan komersial (perlu langganan aktif pengguna).
+
+## Storyboard v2 — retimed to the user's ElevenLabs VO (2026-12-13)
+- VO: `assets/voice/vo-elevenlabs-full.mp3` (28.53 s), word timing from whisper small (ms) → `assets/voice/transcript.json`.
+- Scenes: S1 0–3.9 · S2 3.9–8.45 · S3 8.45–10.8 · S4 10.8–13.15 · S5 13.15–18.6 · S6 18.6–22.7 · S7 22.7–30.
+- Text reveals placed per spoken word; S6 3D press uses a time warp so the plate lands on "cetak" and opens on "terus jadi baju".
+- Music ducked to ~0.18–0.2 under VO, drop moved to 13.15 s (media-start 18.85); SFX lowered and moved to phrase gaps.
+- check: 0 errors. Warnings kept: decorative card/shirt labels near the bottom safe edge (S2 chest word, S4 AJK card).
+- v1 scenes archived in `archive/v1/`. Frames: `qc/storyboard-v2/`. Awaiting "ok storyboard v2" before MP4 v2.

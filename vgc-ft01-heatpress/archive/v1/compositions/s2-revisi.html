@@ -1,0 +1,76 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #e9ecef; }
+    #s2-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 640px; }
+    .s2-bub { position: absolute; display: flex; align-items: center; gap: 18px; font-family: Inter, sans-serif; font-weight: 700; font-size: 46px; color: #15171c; }
+    .s2-bub .txt { background: #ffffff; border: 5px solid #15171c; border-radius: 34px; padding: 22px 34px; box-shadow: 0 8px 0 rgba(21, 23, 28, 0.18); white-space: nowrap; }
+    .s2-bub .av { width: 64px; height: 64px; border-radius: 50%; border: 5px solid #15171c; flex: none; }
+    #s2-b1 { left: 150px; top: 300px; transform-origin: 0 100%; }
+    #s2-b2 { left: 150px; top: 446px; width: 720px; justify-content: flex-end; transform-origin: 100% 100%; }
+    #s2-b3 { left: 150px; top: 592px; transform-origin: 0 100%; }
+    #s2-shirtwrap { position: absolute; left: 240px; top: 860px; width: 600px; height: 640px; transform-origin: 300px 260px; }
+    #s2-shirt { position: absolute; left: 0; top: 0; width: 600px; height: 640px; }
+    #s2-shirt svg { width: 600px; height: 640px; display: block; }
+    #s2-shadow { position: absolute; left: 270px; top: 1470px; width: 540px; height: 40px; border-radius: 50%; background: #15171c; opacity: 0.18; }
+    #s2-qmark { position: absolute; left: 200px; top: 160px; width: 200px; height: 280px; font-family: "Archivo Black", sans-serif; font-size: 250px; line-height: 280px; text-align: center; color: #ff5a1f; -webkit-text-stroke: 8px #15171c; }
+    #s2-logo { position: absolute; left: 250px; top: 150px; width: 100px; height: 100px; transform-origin: 50px 50px; }
+    #s2-chest { position: absolute; left: 150px; top: 300px; width: 300px; height: 110px; overflow: hidden; }
+    #s2-word { position: absolute; left: 0; top: 0; width: 300px; height: 110px; line-height: 110px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 40px; color: #15171c; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="s2-revisi" data-width="1080" data-height="1920">
+    <div id="s2-stage">
+      <div id="s2-b1" class="s2-bub"><span class="av" style="background:#ffd23f"></span><span class="txt">Logo besarkan sikit.</span></div>
+      <div id="s2-b2" class="s2-bub"><span class="txt">Tukar warna?</span><span class="av" style="background:#7cc6fe"></span></div>
+      <div id="s2-b3" class="s2-bub"><span class="av" style="background:#9ee493"></span><span class="txt">Bos kata nak moden sikit.</span></div>
+      <div id="s2-shadow"></div>
+      <div id="s2-shirtwrap">
+        <div id="s2-shirt">
+          <svg viewBox="0 0 600 640" aria-label="baju-T">
+            <path id="s2-body" d="M205 42 L118 64 L18 172 L98 254 L152 214 L152 598 Q152 622 176 622 L424 622 Q448 622 448 598 L448 214 L502 254 L582 172 L482 64 L395 42 Q378 104 300 104 Q222 104 205 42 Z" fill="#ffffff" stroke="#15171c" stroke-width="10" stroke-linejoin="round" />
+            <path d="M205 42 Q222 128 300 128 Q378 128 395 42" fill="none" stroke="#15171c" stroke-width="10" />
+          </svg>
+        </div>
+        <div id="s2-qmark">?</div>
+        <svg id="s2-logo" viewBox="0 0 100 100" aria-label="logo syarikat (contoh)">
+          <circle cx="50" cy="50" r="44" fill="#ff5a1f" stroke="#15171c" stroke-width="6" />
+          <polygon points="50,20 58,41 80,41 62,54 69,76 50,63 31,76 38,54 20,41 42,41" fill="#ffffff" stroke="#15171c" stroke-width="3" stroke-linejoin="round" />
+        </svg>
+        <div id="s2-chest"><div id="s2-word">FAMILY DAY</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // enter: camera resets from S1's 106% to baseline (new explanation)
+      tl.fromTo("#s2-stage", { scale: 1.06 }, { scale: 1, duration: 0.45, ease: "power2.inOut" }, 0);
+      // "?" gives way to the company logo
+      tl.fromTo("#s2-qmark", { opacity: 1, scale: 1, rotation: -8 }, { opacity: 0, scale: 0.4, rotation: 10, duration: 0.18, ease: "power3.in" }, 0.25);
+      tl.fromTo("#s2-logo", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, 0.4);
+      tl.fromTo("#s2-word", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 0.5);
+      // bubble 1
+      tl.fromTo("#s2-b1", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 0.5);
+      // logo grows (spring) + direct punch-in on the shirt 100 -> 112%
+      tl.to("#s2-logo", { scale: 1.9, duration: 0.6, ease: "elastic.out(1, 0.55)" }, 1.1);
+      tl.set("#s2-shirtwrap", { scale: 1.12 }, 1.1);
+      tl.set("#s2-shirtwrap", { scale: 1 }, 2.25);
+      // bubble 2
+      tl.fromTo("#s2-b2", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 2.3);
+      // colour flips three times
+      tl.set("#s2-body", { attr: { fill: "#ffd23f" } }, 2.7);
+      tl.set("#s2-body", { attr: { fill: "#7cc6fe" } }, 3.05);
+      tl.set("#s2-body", { attr: { fill: "#ff8fab" } }, 3.4);
+      [2.7, 3.05, 3.4].forEach((t) => tl.fromTo("#s2-shirt", { scale: 1.035 }, { scale: 1, duration: 0.22, ease: "power3.out" }, t));
+      // bubble 3
+      tl.fromTo("#s2-b3", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 3.8);
+      // "moden sikit": the chest title rolls through fonts like a slot machine
+      const fonts = ['"Playfair Display", serif', '"Space Mono", monospace', '"League Gothic", sans-serif', "Nunito, sans-serif", "Oswald, sans-serif", '"EB Garamond", serif', '"Archivo Black", sans-serif', "Montserrat, sans-serif", '"JetBrains Mono", monospace', '"Playfair Display", serif', "Poppins, sans-serif", '"League Gothic", sans-serif'];
+      fonts.forEach((f, i) => tl.set("#s2-word", { fontFamily: f }, 4.25 + i * 0.15));
+      // slow push while the indecision builds 100 -> 108%
+      tl.fromTo("#s2-stage", { scale: 1 }, { scale: 1.08, duration: 2.3, ease: "power1.inOut", immediateRender: false }, 3.8);
+      // exit: whip left
+      tl.fromTo("#s2-stage", { x: 0, filter: "blur(0px)" }, { x: -1180, filter: "blur(18px)", duration: 0.3, ease: "power3.in", immediateRender: false }, 6.1);
+      window.__timelines["s2-revisi"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,170 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f5c63; }
+    #s6-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; display: block; }
+    .s6-h { position: absolute; left: 150px; top: 320px; width: 720px; font-family: "Archivo Black", sans-serif; color: #ffffff; font-size: 96px; line-height: 1.04; letter-spacing: -0.01em; }
+    .s6-h span { display: inline-block; }
+    .s6-h .acc { background: #ff5a1f; color: #15171c; padding: 0 0.1em; border-radius: 6px; }
+  </style>
+  <div id="root" data-composition-id="s6-press" data-width="1080" data-height="1920">
+    <canvas id="s6-canvas" width="1080" height="1920"></canvas>
+    <h1 id="s6-t1" class="s6-h"><span>Siap</span> <span>design,</span><br /><span>terus</span> <span class="acc">cetak.</span></h1>
+    <h1 id="s6-t2" class="s6-h"><span class="acc">Heat press.</span><br /><span>Terus</span> <span>jadi</span> <span>baju.</span></h1>
+  </div>
+  <script>
+    (function () {
+      const W = 1080, H = 1920;
+      const canvas = document.getElementById("s6-canvas");
+      THREE.ColorManagement.legacyMode = false; // hex colours are sRGB, so the teal matches the 2D scenes
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.setClearColor(0x0f5c63, 1);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 100);
+
+      // ---- lights: warm key, cool rim, soft fill
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x0a3d42, 0.75));
+      const key = new THREE.DirectionalLight(0xfff1e0, 1.35);
+      key.position.set(-3.5, 7, 5);
+      key.castShadow = true;
+      key.shadow.mapSize.set(2048, 2048);
+      key.shadow.camera.left = -4; key.shadow.camera.right = 4; key.shadow.camera.top = 4; key.shadow.camera.bottom = -4;
+      key.shadow.radius = 4;
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0xbfe6ff, 0.6);
+      rim.position.set(4, 3, -5);
+      scene.add(rim);
+
+      // ---- floor
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x0c4d53, roughness: 1 }));
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      // ---- heat press (clamshell): base, lower platen, back column, hinged heat plate, handle
+      const dark = new THREE.MeshStandardMaterial({ color: 0x2a2d34, roughness: 0.55, metalness: 0.2 });
+      const platenMat = new THREE.MeshStandardMaterial({ color: 0x4a505a, roughness: 0.85 });
+      const metal = new THREE.MeshStandardMaterial({ color: 0xa7b0bb, roughness: 0.45, metalness: 0.6 });
+      const orange = new THREE.MeshStandardMaterial({ color: 0xff5a1f, roughness: 0.5 });
+      const box = (w, h, d, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.castShadow = true; o.receiveShadow = true; return o; };
+
+      const press = new THREE.Group();
+      scene.add(press);
+      const base = box(3.3, 0.45, 3.4, dark); base.position.set(0, 0.225, -0.2); press.add(base);
+      const platen = box(2.8, 0.14, 2.5, platenMat); platen.position.set(0, 0.52, 0.15); press.add(platen);
+      const column = box(0.5, 1.6, 0.45, dark); column.position.set(0, 1.25, -1.6); press.add(column);
+      const hinge = new THREE.Group(); hinge.position.set(0, 1.0, -1.25); press.add(hinge);
+      const arm = box(0.4, 0.3, 0.9, dark); arm.position.set(0, 0.25, 0.25); hinge.add(arm);
+      const plate = box(2.9, 0.26, 2.6, metal); plate.position.set(0, 0, 1.4); hinge.add(plate);
+      const heater = box(2.7, 0.03, 2.4, orange); heater.position.set(0, -0.14, 1.4); hinge.add(heater);
+      const handleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 1.6, 24), orange);
+      handleBar.rotation.z = Math.PI / 2; handleBar.position.set(0, 0.45, 2.85); handleBar.castShadow = true; hinge.add(handleBar);
+      [-0.7, 0.7].forEach((x) => { const p = box(0.12, 0.4, 0.12, dark); p.position.set(x, 0.25, 2.8); hinge.add(p); });
+
+      // ---- the shirt lying on the platen: shape from the same outline as the 2D scenes
+      const pts = [[205,42],[118,64],[18,172],[98,254],[152,214],[152,598],[176,622],[424,622],[448,598],[448,214],[502,254],[582,172],[482,64],[395,42],[378,104],[300,112],[222,104]];
+      const S = 2.0 / 600; // 2.0 units wide
+      const shape = new THREE.Shape();
+      pts.forEach((p, i) => { const x = (p[0] - 300) * S, y = -(p[1] - 330) * S; i ? shape.lineTo(x, y) : shape.moveTo(x, y); });
+      const shirtGeo = new THREE.ShapeGeometry(shape);
+      const uv = shirtGeo.attributes.uv, pos = shirtGeo.attributes.position;
+      for (let i = 0; i < pos.count; i++) { uv.setXY(i, pos.getX(i) / (600 * S) + 0.5, pos.getY(i) / (640 * S) + 330 / 640); }
+      function shirtTexture(printed) {
+        const c = document.createElement("canvas"); c.width = 600; c.height = 640;
+        const g = c.getContext("2d");
+        g.fillStyle = "#ffffff"; g.fillRect(0, 0, 600, 640);
+        g.strokeStyle = "#d5d9df"; g.lineWidth = 8;
+        g.beginPath(); g.moveTo(205, 42); g.quadraticCurveTo(222, 128, 300, 128); g.quadraticCurveTo(378, 128, 395, 42); g.stroke();
+        if (printed) {
+          g.fillStyle = "#ff5a1f"; g.beginPath(); g.arc(300, 176, 26, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#ffffff"; g.beginPath(); [[300,160],[305,172],[318,172],[308,180],[312,193],[300,185],[288,193],[292,180],[282,172],[295,172]].forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill();
+          g.save(); g.translate(300, 280); g.rotate(-8 * Math.PI / 180);
+          g.fillStyle = "#15171c"; g.fillRect(-134, -66, 268, 132);
+          g.font = '54px "Archivo Black"'; g.textAlign = "center"; g.fillStyle = "#ffffff"; g.fillText("FAMILY", 0, -8);
+          g.fillStyle = "#ff5a1f"; g.fillText("DAY", 0, 50); g.restore();
+          g.fillStyle = "#0f5c63"; g.fillRect(152, 392, 296, 20); g.fillRect(152, 428, 296, 20);
+          g.fillStyle = "#ff5a1f"; g.fillRect(152, 464, 296, 20);
+        }
+        const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t;
+      }
+      const shirtMat = new THREE.MeshStandardMaterial({ map: shirtTexture(false), roughness: 0.95 });
+      const shirt = new THREE.Mesh(shirtGeo, shirtMat);
+      shirt.rotation.x = -Math.PI / 2; shirt.position.set(0, 0.595, 0.2); shirt.receiveShadow = true;
+      press.add(shirt);
+      const plainTex = shirtMat.map;
+      let printedTex = null;
+
+      // ---- steam: soft sprites, positions from a seeded PRNG, state is a pure function of t
+      function mulberry32(a) { return function () { a |= 0; a = a + 0x6d2b79f5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+      const rnd = mulberry32(7);
+      const pc = document.createElement("canvas"); pc.width = pc.height = 128;
+      const pg = pc.getContext("2d"); const grd = pg.createRadialGradient(64, 64, 0, 64, 64, 64);
+      grd.addColorStop(0, "rgba(255,255,255,0.9)"); grd.addColorStop(1, "rgba(255,255,255,0)"); pg.fillStyle = grd; pg.fillRect(0, 0, 128, 128);
+      const puffTex = new THREE.CanvasTexture(pc);
+      const puffs = [];
+      for (let i = 0; i < 14; i++) {
+        const side = i % 2 ? 1 : -1;
+        const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0 }));
+        const p = { x: side * (1.45 + rnd() * 0.2), z: -0.6 + rnd() * 2.2, delay: rnd() * 0.5, s: 0.6 + rnd() * 0.5, sprite: m };
+        scene.add(m); puffs.push(p);
+      }
+
+      // ---- choreography as a function of local time t (0..3.6)
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; // cubic in-out
+      const easeIn = (x) => x * x * x;
+      const OPEN = -1.05;
+      function render(t) {
+        // plate: open -> close (0.55..1.0) -> hold -> open (1.85..2.35)
+        let a;
+        if (t < 0.55) a = OPEN;
+        else if (t < 1.0) a = OPEN * (1 - easeIn((t - 0.55) / 0.45));
+        else if (t < 1.85) a = 0;
+        else a = OPEN * ease(clamp((t - 1.85) / 0.5, 0, 1));
+        hinge.rotation.x = a;
+        // the print is on the shirt once the plate has pressed it
+        const want = t >= 1.85 && printedTex ? printedTex : plainTex;
+        if (shirt.material.map !== want) { shirt.material.map = want; shirt.material.needsUpdate = true; }
+        // steam while pressed
+        puffs.forEach((p) => {
+          const u = (t - 1.0 - p.delay) / 0.9;
+          const on = u > 0 && u < 1;
+          p.sprite.material.opacity = on ? 0.55 * Math.sin(Math.PI * u) : 0;
+          p.sprite.position.set(p.x + Math.sign(p.x) * 0.25 * u, 0.9 + 1.2 * clamp(u, 0, 1), p.z);
+          const sc = p.s * (0.6 + 0.9 * clamp(u, 0, 1)); p.sprite.scale.set(sc, sc, sc);
+        });
+        // camera: wide three-quarter -> dolly in to look down at the printed shirt
+        const k = ease(clamp((t - 2.0) / 1.5, 0, 1));
+        const k0 = ease(clamp(t / 2.0, 0, 1));
+        const cx = 1.6 - 0.6 * k0 - 1.0 * k;
+        const cy = 7.8 - 0.4 * k0 - 1.2 * k;
+        const cz = 10.4 - 0.8 * k0 - 6.5 * k;
+        // thunk: short decaying shake right after the plate lands
+        const sh = t > 1.0 && t < 1.35 ? 0.05 * Math.exp(-12 * (t - 1.0)) * Math.sin(70 * (t - 1.0)) : 0;
+        camera.position.set(cx, cy + sh, cz);
+        camera.lookAt(0, 2.9 * (1 - k) + 0.75 * k, -0.4 * (1 - k) - 0.05 * k);
+        renderer.render(scene, camera);
+      }
+      const clock = { t: 0 };
+      render(0);
+
+      // build after the print font is ready, then register the timeline last
+      document.fonts.load('54px "Archivo Black"').then(() => {
+      printedTex = shirtTexture(true);
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(clock, { t: 0 }, { t: 3.6, duration: 3.6, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      // copy: two lines, synced to the press
+      tl.fromTo("#s6-t1 span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, stagger: 0.08, ease: "power2.out" }, 0.1);
+      tl.to("#s6-t1 span", { opacity: 0, filter: "blur(8px)", duration: 0.14, stagger: 0.03, ease: "power2.in" }, 1.62);
+      tl.fromTo("#s6-t2 span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, stagger: 0.08, ease: "power2.out" }, 1.8);
+      tl.to("#s6-t2 span", { opacity: 0, filter: "blur(8px)", duration: 0.14, stagger: 0.03, ease: "power2.in" }, 3.4);
+      window.__timelines["s6-press"] = tl;
+      });
+    })();
+  </script>
+</template>

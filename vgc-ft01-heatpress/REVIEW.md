@@ -34,3 +34,10 @@ Status: **menunggu kelulusan frame v1**. Tiada video dirender/di-encode.
 - Music ducked to ~0.18–0.2 under VO, drop moved to 13.15 s (media-start 18.85); SFX lowered and moved to phrase gaps.
 - check: 0 errors. Warnings kept: decorative card/shirt labels near the bottom safe edge (S2 chest word, S4 AJK card).
 - v1 scenes archived in `archive/v1/`. Frames: `qc/storyboard-v2/`. Awaiting "ok storyboard v2" before MP4 v2.
+
+## MP4 preview v2 (with VO) — renders/VGC-FT01_heatpress_preview_v2_VO.mp4
+- Approved storyboard v2 ("Ok storyboard v2, render"). Render exit 0.
+- H.264 1080×1920, 30 fps, 900 frames, 30.000 s; AAC 48 kHz stereo; 7.1 MB; full decode OK.
+- ebur128: I −16.2 LUFS, true peak −1.0 dBFS, LRA 3.0 LU; 0 silences (−45 dB, 0.3 s).
+- VO present in mix: cross-correlation with the source VO 0.88 at 0 ms lag (measured, not heard).
+- 12-frame strip matches storyboard v2. Awaiting user listen + MP4 approval; final export needs separate approval.

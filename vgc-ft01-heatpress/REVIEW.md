@@ -19,3 +19,10 @@ Status: **menunggu kelulusan frame v1**. Tiada video dirender/di-encode.
 ## Belum disahkan (perlu MP4)
 - Kelancaran motion, pacing sebenar, sync SFX, loudness akhir, tiada clipping dalam mix.
 - Paparan dalam app TikTok/Reels/Shorts.
+
+## Preview MP4 v1 (selepas kelulusan storyboard v1)
+- Fail: renders/VGC-FT01_heatpress_preview_v1.mp4 — H.264 1080×1920, 30 fps, 900 frame, 30.000 s; AAC 48 kHz stereo; 8.2 MB.
+- Decode penuh tanpa ralat (ffmpeg). Frame sampel dari MP4 sepadan dengan storyboard v1.
+- Audio v2: "Exceeding Expectations – Experia" (media-start 14.86 s → drop tepat pada 17.2 s), direndahkan di S4; 29 SFX Epidemic Sound dari folder Drive + 1 desis wap procedural (tiada bunyi wap dalam folder).
+- Diukur (tidak didengar): −17.0 LUFS bersepadu, puncak −1.0 dBFS, LRA 4.6 LU, tiada senyap > 0.3 s.
+- Belum: pas dengar manusia, semakan dalam app TikTok/Reels/Shorts, lesen Epidemic Sound untuk penggunaan komersial (perlu langganan aktif pengguna).
